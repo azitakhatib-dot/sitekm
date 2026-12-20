@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}کامیون‌کده | خرید و بررسی قطعات خودروهای سنگین{% endblock %}
+{% block meta_description %}در کامیون‌کده قطعات خودروهای سنگین را بررسی کنید. مشاهده محصولات، مشخصات، قیمت و دسته‌بندی قطعات برای انتخاب آگاهانه‌تر.{% endblock %}
+{% block og_title %}کامیون‌کده | خرید قطعات خودروهای سنگین{% endblock %}
+{% block og_description %}فروشگاه آنلاین قطعات خودروهای سنگین؛ محصولات و دسته‌بندی‌ها را در کامیون‌کده بررسی کنید.{% endblock %}
+{% block content %}
+<section class="hero-scene">
+  <div class="hero-noise"></div>
+  <div class="hero-topline"><span><i></i> فروشگاه تخصصی قطعات خودروهای سنگین</span><span class="hero-code">KK / 001 — PERFORMANCE PARTS</span></div>
+  <div class="hero-main">
+    <div class="hero-copy">
+      <div class="hero-overline" data-reveal><span class="overline-dash"></span> BUILT FOR THE LONG HAUL</div>
+      <h1 data-reveal>هر مسیر سختی،<br><span>قطعه‌ی درست</span><br>خودش را می‌خواهد.</h1>
+      <p data-reveal>از قلب موتور تا آخرین پیچ شاسی؛ قطعاتی که برای کار واقعی ساخته شده‌اند. انتخاب کن، بررسی کن و با اطمینان ادامه بده.</p>
+      <div class="hero-ctas" data-reveal>
+        <a href="#products" class="btn-solid"><span>ورود به فروشگاه</span><b>↓</b></a>
+        <a href="{% url 'category' %}" class="btn-ghost">کشف دسته‌بندی‌ها <span>←</span></a>
+      </div>
+      <div class="hero-meta" data-reveal><span><b>۰۱</b> کیفیت در اولویت</span><span><b>۰۲</b> انتخاب هوشمند</span><span><b>۰۳</b> همراه مسیر</span></div>
+    </div>
+    <div class="hero-visual" data-reveal>
+      <div class="visual-ring"></div>
+      <div class="truck-photo-wrap"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=88" alt="کامیون سنگین در جاده" class="truck-photo"></div>
+      <div class="visual-number">18<span>W</span></div>
+      <div class="visual-label"><span>ENGINEERED FOR THE ROAD</span><b>قدرت، دوام، اطمینان</b></div>
+    </div>
+  </div>
+  <div class="hero-bottomline"><span>SCROLL TO EXPLORE ↓</span><span class="hero-coordinate">35° 41' N&nbsp;&nbsp; 51° 25' E</span></div>
+</section>
+
+<section class="ticker-band" aria-label="مزیت‌های کامیون‌کده">
+  <div class="ticker-track"><span>قطعات تخصصی <b>✳</b></span><span>برای مسیرهای سخت <b>✳</b></span><span>انتخاب مطمئن <b>✳</b></span><span>قدرت در جزئیات <b>✳</b></span><span>قطعات تخصصی <b>✳</b></span><span>برای مسیرهای سخت <b>✳</b></span><span>انتخاب مطمئن <b>✳</b></span><span>قدرت در جزئیات <b>✳</b></span></div>
+</section>
+<section class="products-section section-shell" id="products">
+  <div class="section-heading" data-reveal><div><span class="section-kicker">THE PARTS COLLECTION</span><h2>قطعات منتخب</h2><p>محصولات ثبت‌شده در فروشگاه کامیون‌کده.</p></div><a href="{% url 'category' %}" class="circle-link">مشاهده همه محصولات <b>←</b></a></div>
+  <div class="product-grid">
+    {% for i in p %}
+    <article class="product-card" data-reveal>
+      <a class="product-image" href="{% url 'product' i.id %}">
+        {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.name }}" loading="lazy">{% else %}<span class="product-fallback">⚙</span>{% endif %}
+        <span class="product-index">KK / PART-{{ forloop.counter|stringformat:"02d" }}</span><span class="product-open">↗</span>
+      </a>
+      <div class="product-details">
+        <div class="product-category-line"><span>{{ i.category.name }}</span><i></i><small>ORIGINAL SELECTION</small></div>
+        <h3><a href="{% url 'product' i.id %}">{{ i.name }}</a></h3>
+        <p>{{ i.description|truncatechars:88 }}</p>
+        <div class="product-foot"><strong>{{ i.price }} <small>تومان</small></strong><a href="{% url 'product' i.id %}">بررسی محصول</a></div>
+      </div>
+    </article>
+    {% empty %}
+    <div class="products-empty"><span>⚙</span><h3>ویترین در انتظار قطعات توست</h3><p>محصولات را از پنل مدیریت اضافه کن تا در این بخش نمایش داده شوند.</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+
+{% endblock %}

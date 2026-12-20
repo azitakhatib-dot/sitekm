@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}دسته‌بندی قطعات خودروهای سنگین | کامیون‌کده{% endblock %}
+{% block meta_description %}دسته‌بندی‌های قطعات خودروهای سنگین در کامیون‌کده را ببینید و محصولات مورد نیاز خود را بر اساس گروه‌بندی پیدا کنید.{% endblock %}
+{% block content %}
+<section class="inner-hero">
+  <span class="section-kicker">EXPLORE THE COLLECTION / 02</span>
+  <h1>دسته‌بندی <em>قطعات</em></h1>
+  <p>مسیرت را انتخاب کن و قطعه مورد نیازت را پیدا کن.</p>
+</section>
+<section class="inner-content category-page-grid">
+  {% for i in c %}
+  <a href="{% url 'category_de' i.id %}" class="inner-category-card">
+    <div class="inner-category-image">{% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.name }}">{% else %}<span>⚙</span>{% endif %}<b>↙</b></div>
+    <div><small>PARTS CATEGORY / {{ forloop.counter|stringformat:"02d" }}</small><h2>{{ i.name }}</h2></div>
+  </a>
+  {% empty %}
+  <div class="products-empty"><span>⚙</span><h3>هنوز دسته‌بندی ثبت نشده است</h3><p>دسته‌بندی‌ها را از پنل مدیریت اضافه کن.</p></div>
+  {% endfor %}
+</section>
+{% endblock %}

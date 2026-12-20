@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}ورود به حساب | کامیون‌کده{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+{% block content %}
+<section class="account-stage">
+  <div class="account-decoration"><span>KK</span><small>BUILT FOR THE LONG HAUL</small></div>
+  <div class="account-card">
+    <a href="/" class="account-logo">کامیون‌کده<span>.</span></a>
+    <span class="section-kicker">KAMION KADEH / MEMBER AREA</span>
+    <h1>خوش برگشتی!</h1><p class="account-subtitle">برای ادامه مسیر وارد حساب کاربری‌ات شو.</p>
+    <form method="POST">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>نام کاربری</label>
+                <input type="text" name="username"
+                       placeholder="نام کاربری خود را وارد کنید" required>
+            </div>
+
+            <div class="input-group">
+                <label>رمز عبور</label>
+                <input type="password" name="password"
+                       placeholder="رمز عبور خود را وارد کنید" required>
+            </div>
+
+            <button type="submit">ورود به کامیون‌کده</button>
+        </form>
+    <p class="account-switch">حساب کاربری نداری؟ <a href="/signup/">ثبت‌نام کن</a></p>
+  </div>
+</section>
+{% endblock %}

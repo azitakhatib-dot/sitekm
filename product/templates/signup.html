@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}عضویت | کامیون‌کده{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+{% block content %}
+<section class="account-stage">
+  <div class="account-decoration"><span>KK</span><small>BUILT FOR THE LONG HAUL</small></div>
+  <div class="account-card">
+    <a href="/" class="account-logo">کامیون‌کده<span>.</span></a>
+    <span class="section-kicker">KAMION KADEH / MEMBER AREA</span>
+    <h1>به کامیون‌کده خوش آمدی</h1><p class="account-subtitle">حساب بساز و خرید قطعات را ساده‌تر دنبال کن.</p>
+    <form method="POST">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <label>نام و نام خانوادگی</label>
+                    <input type="text" name="full_name"
+                           placeholder="نام خود را وارد کنید" required>
+                </div>
+
+                <div class="input-group">
+                    <label>نام کاربری</label>
+                    <input type="text" name="username"
+                           placeholder="یک نام کاربری انتخاب کنید" required>
+                </div>
+
+                <div class="input-group">
+                    <label>ایمیل</label>
+                    <input type="email" name="email"
+                           placeholder="example@gmail.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>رمز عبور</label>
+                    <input type="password" name="password"
+                           placeholder="رمز عبور خود را وارد کنید" required>
+                </div>
+
+                <div class="input-group">
+                    <label>تکرار رمز عبور</label>
+                    <input type="password" name="confirm_password"
+                           placeholder="رمز عبور را دوباره وارد کنید" required>
+                </div>
+
+                <button type="submit">ساخت حساب کاربری</button>
+            </form>
+    <p class="account-switch">قبلاً عضو شدی؟ <a href="/login/">وارد شو</a></p>
+  </div>
+</section>
+{% endblock %}

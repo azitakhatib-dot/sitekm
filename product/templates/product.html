@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ pro.name }} | خرید و مشخصات در کامیون‌کده{% endblock %}
+{% block meta_description %}{{ pro.name }}؛ {{ pro.description|striptags|truncatechars:145 }} مشاهده قیمت و مشخصات این محصول در کامیون‌کده.{% endblock %}
+{% block og_title %}{{ pro.name }} | کامیون‌کده{% endblock %}
+{% block og_description %}{{ pro.description|striptags|truncatechars:150 }}{% endblock %}
+{% block content %}
+<section class="inner-hero">
+  <span class="section-kicker">PRODUCT DETAIL / KAMION KADEH</span>
+  <h1>بررسی <em>محصول</em></h1>
+  <p><a href="{% url 'index' %}" style="color:#f18a32;text-decoration:none">خانه</a> / {{ pro.name }}</p>
+</section>
+<section class="detail-wrap">
+  <div class="detail-image">{% if pro.image %}<img src="{{ pro.image.url }}" alt="{{ pro.name }}">{% else %}<span>⚙</span>{% endif %}<small>KK / HEAVY DUTY PART</small></div>
+  <div class="detail-info">
+    <span class="section-kicker">SELECTED PART / {{ pro.category.name }}</span>
+    <h1>{{ pro.name }}</h1>
+    <p class="detail-description">{{ pro.description }}</p>
+    <div class="detail-price"><small>قیمت محصول</small><strong>{{ pro.price }} <span>تومان</span></strong></div>
+    <form action="{% url 'cart_add' %}" method="POST" class="detail-cart-form">
+      {% csrf_token %}
+      <input type="hidden" name="product_id" value="{{ pro.id }}">
+      <label for="detailQty">تعداد</label>
+      <input id="detailQty" type="number" name="quantity" value="1" min="1" max="10">
+      <button type="submit">افزودن به سبد خرید <b>↙</b></button>
+    </form>
+    <div class="detail-benefits"><span>✳ انتخاب آگاهانه</span><span>✳ مشخصات محصول</span><span>✳ خرید آنلاین</span></div>
+  </div>
+</section>
+<section class="detail-note"><span>THE RIGHT PART MATTERS</span><h2>جزئیات را بررسی کن.<br><em>با اطمینان انتخاب کن.</em></h2></section>
+{% endblock %}

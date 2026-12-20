@@ -1,0 +1,129 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}قطعات {{ category.name }} | کامیون‌کده{% endblock %}
+{% block meta_description %}مشاهده و بررسی محصولات دسته‌بندی {{ category.name }} در فروشگاه کامیون‌کده.{% endblock %}
+
+{% block content %}
+
+<!-- Category Hero -->
+<section class="inner-hero">
+
+    <span class="section-kicker">CATEGORY COLLECTION</span>
+
+    <h1>
+        {{ category.name }}
+    </h1>
+
+    <p>
+        تمام محصولات موجود در دسته‌بندی {{ category.name }}
+    </p>
+
+</section>
+
+
+<!-- Products -->
+<section class="inner-content">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-kicker">OUR PRODUCTS</span>
+
+            <h2>محصولات این دسته‌بندی</h2>
+
+            <p>
+                محصولات تخصصی کامیون‌کده را بررسی کنید.
+            </p>
+        </div>
+
+        <div class="category-count">
+            <strong>{{ products.count }}</strong>
+            <span>محصول</span>
+        </div>
+
+    </div>
+
+
+    <div class="product-grid">
+
+        {% for product in p %}
+
+        <article class="product-card">
+
+            <a href="{% url 'product' product.id %}"
+               class="product-image">
+
+                {% if product.image %}
+
+                    <img src="{{ product.image.url }}"
+                         alt="{{ product.name }}">
+
+                {% else %}
+
+                    <span class="product-fallback">◇</span>
+
+                {% endif %}
+
+                <span class="product-index">
+                    PRODUCT / {{ forloop.counter|stringformat:"02d" }}
+                </span>
+
+                <span class="product-open">↗</span>
+
+            </a>
+
+
+            <div class="product-details">
+
+                <div class="product-category-line">
+                    <i></i>
+                    <span>{{ category.name }}</span>
+                    <small>TRUCK PARTS</small>
+                </div>
+
+                <h3>
+                    <a href="{% url 'product' product.id %}">
+                        {{ product.name }}
+                    </a>
+                </h3>
+
+                <div class="product-foot">
+
+                    <strong>
+                        {{ product.price }}
+                        <small>تومان</small>
+                    </strong>
+
+                    <a href="{% url 'product' product.id %}">
+                        مشاهده محصول
+                        <b>←</b>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="products-empty">
+
+            <span>◇</span>
+
+            <h3>هنوز محصولی وجود ندارد!</h3>
+
+            <p>
+                در حال حاضر محصولی در این دسته‌بندی ثبت نشده است.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

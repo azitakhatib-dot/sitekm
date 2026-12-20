@@ -1,0 +1,62 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404 | کامیون‌کده</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <style>
+        body {
+            background: #101820;
+            color: white;
+            font-family: Tahoma, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin: 0;
+        }
+
+        .error {
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 150px;
+            color: #ff8a00;
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 25px;
+        }
+
+        p {
+            color: #aaa;
+            line-height: 2;
+        }
+
+        a {
+            display: inline-block;
+            background: #ff8a00;
+            color: #111;
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="error">
+        <h1>404</h1>
+        <h2>اوه! این مسیر به مقصد نمی‌رسه!</h2>
+        <p>صفحه‌ای که دنبالش هستید در کامیون‌کده پیدا نشد.</p>
+        <a href="/">بازگشت به صفحه اصلی</a>
+    </div>
+</body>
+</html>

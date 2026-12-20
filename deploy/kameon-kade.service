@@ -1,0 +1,15 @@
+[Unit]
+Description=Gunicorn service for Kameon Kade Django site
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/kameon-kade
+EnvironmentFile=/etc/kameon-kade.env
+ExecStart=/var/www/kameon-kade/venv/bin/gunicorn shop.wsgi:application --workers 3 --bind unix:/run/kameon-kade.sock --access-logfile - --error-logfile -
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,257 @@
+
+{% extends 'base.html' %}
+
+{% block title %}تکمیل سفارش | VISION STORE{% endblock %}
+
+{% block extra_css %}
+<style>
+    .checkout-container {
+        max-width: 1150px;
+        margin: 50px auto;
+        padding: 20px;
+        direction: rtl;
+        color: #0f172a;
+    }
+
+    .checkout-header {
+        margin-bottom: 30px;
+    }
+
+    .checkout-header h1 {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .checkout-header p {
+        color: #64748b;
+    }
+
+    .checkout-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 25px;
+        align-items: start;
+    }
+
+    .checkout-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    }
+
+    .checkout-card h2 {
+        font-size: 20px;
+        margin-bottom: 25px;
+        font-weight: 800;
+    }
+
+    .checkout-form p {
+        margin-bottom: 18px;
+    }
+
+    .checkout-form label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .checkout-form input,
+    .checkout-form textarea,
+    .checkout-form select {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        outline: none;
+        font-family: inherit;
+        font-size: 14px;
+        transition: 0.2s;
+        box-sizing: border-box;
+    }
+
+    .checkout-form input:focus,
+    .checkout-form textarea:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    .checkout-form ul.errorlist {
+        color: #dc2626;
+        font-size: 13px;
+        padding-right: 20px;
+    }
+
+    .order-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 16px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .item-name {
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .item-detail {
+        color: #64748b;
+        font-size: 13px;
+        margin-top: 7px;
+    }
+
+    .item-price {
+        font-weight: 700;
+        white-space: nowrap;
+        font-size: 14px;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .total-price {
+        color: #2563eb;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 15px;
+        margin-top: 25px;
+        border: none;
+        border-radius: 12px;
+        background: #2563eb;
+        color: white;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        font-family: inherit;
+        transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+
+    .secure-text {
+        text-align: center;
+        color: #64748b;
+        font-size: 12px;
+        margin-top: 15px;
+    }
+
+    @media (max-width: 800px) {
+        .checkout-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .checkout-container {
+            margin: 20px auto;
+            padding: 12px;
+        }
+
+        .checkout-card {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="checkout-container">
+
+    <div class="checkout-header">
+        <h1>تکمیل سفارش</h1>
+        <p>لطفاً اطلاعات ارسال سفارش خود را وارد کنید.</p>
+    </div>
+
+    <div class="checkout-grid">
+
+        <!-- فرم اطلاعات مشتری -->
+        <div class="checkout-card">
+
+            <h2>اطلاعات گیرنده</h2>
+
+            <form method="POST" class="checkout-form" id="checkout-form">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+            </form>
+
+        </div>
+
+
+        <!-- خلاصه سفارش -->
+        <div class="checkout-card">
+
+            <h2>خلاصه سفارش شما</h2>
+
+            {% for item in items %}
+
+                <div class="order-item">
+
+                    <div>
+                        <div class="item-name">
+                            {{ item.product.name }}
+                        </div>
+
+                        <div class="item-detail">
+                            تعداد: {{ item.quantity }}
+                        </div>
+                    </div>
+
+                    <div class="item-price">
+                        {{ item.price }} تومان
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>سبد خرید شما خالی است.</p>
+
+            {% endfor %}
+
+            <div class="total-row">
+
+                <span>مبلغ نهایی</span>
+
+                <span class="total-price">
+                    {{ total }} تومان
+                </span>
+
+            </div>
+
+            <div class="secure-text">
+                اطلاعات شما برای ثبت سفارش استفاده می‌شود.
+            </div>
+
+            <!-- دکمه ثبت سفارش -->
+            <button
+                type="submit"
+                form="checkout-form"
+                class="submit-btn">
+                ثبت سفارش
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

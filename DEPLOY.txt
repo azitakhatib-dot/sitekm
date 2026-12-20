@@ -1,0 +1,21 @@
+کامیون‌کده - فایل آماده استقرار Django
+
+تنظیمات لازم در پنل هاست:
+- Build/install command: pip install -r requirements.txt
+- Start command: gunicorn shop.wsgi:application --bind 0.0.0.0:$PORT
+- Python: 3.12 یا نسخه سازگار با Django 6.1
+- Environment variables:
+  DEBUG=False
+  SECRET_KEY=<یک کلید تصادفی طولانی و محرمانه>
+  ZARINPAL_MERCHANT_ID=<مرچنت واقعی زرین‌پال، فقط اگر پرداخت آنلاین فعال است>
+- پس از نصب وابستگی‌ها اجرا شود: python manage.py migrate
+- سپس اجرا شود: python manage.py collectstatic --noinput
+
+نکته دیتابیس:
+پروژه در حال حاضر از SQLite استفاده می‌کند و فایل db.sqlite3 داخل بسته حفظ شده است.
+اگر پلتفرم دیسک پایدار نداشته باشد، داده‌های جدید ممکن است پس از استقرار مجدد پاک شوند؛ برای استفاده واقعی، دیتابیس پایدار/مدیریت‌شده لازم است.
+
+نکته رسانه‌ها:
+فایل‌های عکس فعلی داخل img/ قرار دارند. برای آپلودهای جدید نیز هاست باید فضای ذخیره‌سازی پایدار داشته باشد.
+
+دامنه مجاز در تنظیمات: https://p-kameon-kade.apps.bavrik.ir

@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1116">
+<meta name="description" content="{% block meta_description %}کامیون‌کده؛ فروشگاه آنلاین قطعات خودروهای سنگین. محصولات و دسته‌بندی‌های قطعات را بررسی و برای انتخاب مناسب اطلاعات هر محصول را مشاهده کنید.{% endblock %}">
+<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+{% if request.resolver_match.url_name in 'cart_summary cart_add cart_delete cart_update checkout signup login logout no_login verify' %}
+<meta name="robots" content="noindex, nofollow">
+{% else %}
+<meta name="robots" content="index, follow, max-image-preview:large">
+{% endif %}
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="کامیون‌کده">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% block og_title %}کامیون‌کده | قطعات خودروهای سنگین{% endblock %}">
+<meta property="og:description" content="{% block og_description %}فروشگاه آنلاین قطعات خودروهای سنگین؛ بررسی محصولات و دسته‌بندی‌ها در کامیون‌کده.{% endblock %}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta name="google-site-verification" content="wX-6Akcv1dYYb-DXOHX72lzlxGF2aoV5cTIMBaNnN-8"/>
+<title>{% block title %}کامیون‌کده | قطعات خودروهای سنگین{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/base.css' %}?v=2">
+{% block extra_css %}{% endblock %}
+{% if request.resolver_match.url_name == 'index' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "کامیون‌کده",
+  "alternateName": "Kamion Kadeh",
+  "url": "{{ request.scheme }}://{{ request.get_host }}/",
+  "inLanguage": "fa-IR",
+  "description": "فروشگاه آنلاین قطعات خودروهای سنگین"
+}
+</script>
+{% endif %}
+</head>
+<body>
+<script>
+  try {
+    if (sessionStorage.getItem('kamionKadehIntroSeen') === '1') {
+      document.documentElement.classList.add('intro-seen');
+    } else {
+      sessionStorage.setItem('kamionKadehIntroSeen', '1');
+    }
+  } catch (e) {}
+</script>
+<div class="site-loader" id="siteLoader" aria-label="در حال بارگذاری">
+  <div class="loader-grid"></div>
+  <div class="loader-content">
+    <div class="loader-emblem"><span>ک</span><i></i></div>
+    <div class="loader-brand">KAMION<span>KADEH</span></div>
+    <div class="loader-line"><i></i></div>
+    <div class="loader-caption">قدرت در جزئیات است</div>
+    <div class="loader-percent"><span id="loaderPercent">۰</span><small>%</small></div>
+  </div>
+  <div class="loader-bottom"><span>HEAVY DUTY PARTS</span><span>EST. 2026</span></div>
+</div>
+<div class="page-progress" id="pageProgress"></div>
+{% block site_header %}
+<header class="header" id="siteHeader">
+  <a class="logo" href="{% url 'index' %}" aria-label="کامیون‌کده">
+    <span class="logo-mark"><b>ک</b><i></i></span>
+    <span class="logo-type">کامیون<span>‌کده</span><small>HEAVY DUTY PARTS</small></span>
+  </a>
+  <nav class="main-nav">
+    <a href="{% url 'index' %}" class="nav-active">خانه</a>
+    <a href="{% url 'category' %}">دسته‌بندی قطعات</a>
+    <a href="{% url 'index' %}#products">فروشگاه</a>
+    <a href="#about">درباره ما</a>
+  </nav>
+  <div class="header-actions">
+    {% if user.is_authenticated %}
+      <span class="welcome">سلام {{ user.username }}</span>
+      <a class="header-login" href="{% url 'logout' %}">خروج</a>
+    {% else %}
+      <a class="header-login" href="{% url 'login' %}">ورود</a>
+      <a class="header-register" href="{% url 'signup' %}">عضویت</a>
+    {% endif %}
+    <a class="header-cart" href="{% url 'cart_summary' %}">سبد خرید</a>
+  </div>
+  <button class="mobile-menu" id="mobileMenu" aria-label="باز کردن منو"><span></span><span></span></button>
+</header>
+{% endblock %}
+{% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+{% block site_footer %}
+<footer class="site-footer" id="about">
+  <div class="footer-top">
+    <div class="footer-brand-area"><a href="{% url 'index' %}" class="footer-logo">کامیون‌کده<span>.</span></a><p>قطعه‌ی درست، مسیر مطمئن‌تر.<br>مرجع آنلاین قطعات خودروهای سنگین.</p></div>
+    <div class="footer-column"><b>دسترسی سریع</b><a href="{% url 'index' %}">صفحه اصلی</a><a href="{% url 'category' %}">دسته‌بندی‌ها</a><a href="{% url 'index' %}#products">محصولات</a></div>
+    <div class="footer-column"><b>راهنمای خرید</b><a href="{% url 'cart_summary' %}">سبد خرید</a><a href="{% url 'login' %}">حساب کاربری</a><a href="#about">درباره کامیون‌کده</a></div>
+    <div class="footer-stamp"><span>KK</span><small>BUILT FOR<br>THE LONG HAUL</small></div>
+  </div>
+  <div class="footer-bottom"><span>© ۲۰۲۶ کامیون‌کده — تمامی حقوق محفوظ است.</span><span>قدرت در جزئیات است</span></div>
+</footer>
+{% endblock %}
+<script src="{% static 'js/site.js' %}?v=2" defer></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

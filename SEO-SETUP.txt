@@ -1,0 +1,20 @@
+SEO setup for Kamion Kadeh
+=========================
+
+Included:
+- Persian language declaration (fa-ir) and RTL document structure.
+- Unique title and meta description for home, category, category detail, and product pages.
+- Self-referencing canonical URL on each page.
+- Open Graph metadata for social sharing.
+- WebSite JSON-LD on the homepage.
+- XML sitemap at /sitemap.xml containing public home/category/product URLs.
+- robots.txt at /robots.txt with sitemap declaration and private/account/cart crawl exclusions.
+- noindex for cart, account, login, checkout, and verification routes.
+
+After deploying this version:
+1. Confirm https://p-kameon-kade.apps.bavrik.ir/robots.txt opens as plain text.
+2. Confirm https://p-kameon-kade.apps.bavrik.ir/sitemap.xml opens as XML.
+3. In Google Search Console, add/verify the final domain property and submit sitemap.xml.
+4. Use URL Inspection for the homepage, category page, and a real product page, then request indexing.
+
+SEO does not guarantee a ranking or instant indexing. Product/category names and descriptions should be unique, accurate, and genuinely useful. Do not publish empty or duplicate product pages.

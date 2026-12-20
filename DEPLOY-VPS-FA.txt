@@ -1,0 +1,32 @@
+راهنمای استقرار کامیون‌کده روی Ubuntu 24.04
+===========================================
+
+این بسته برای استقرار با Django + Gunicorn + Nginx آماده شده است. دیتابیس SQLite و تصاویر فعلی در بسته حفظ شده‌اند.
+
+1) فایل ZIP را در /var/www/ آپلود و استخراج کنید، به‌طوری که manage.py مستقیماً در /var/www/kameon-kade/manage.py باشد.
+2) در پوشه پروژه اجرا کنید:
+   python3 -m venv venv
+   venv/bin/pip install --upgrade pip
+   venv/bin/pip install -r requirements.txt
+3) فایل .env.example را به /etc/kameon-kade.env کپی کنید و مقادیر SECRET_KEY، ALLOWED_HOSTS و CSRF_TRUSTED_ORIGINS را با دامنه/IP واقعی جایگزین کنید. برای ساخت کلید امن: python3 -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+   فایل محیطی باید فقط برای root قابل خواندن باشد: chmod 600 /etc/kameon-kade.env
+4) مالکیت پروژه و دیتابیس/رسانه‌ها را تنظیم کنید:
+   chown -R www-data:www-data /var/www/kameon-kade
+5) اجرای دستورات Django:
+   venv/bin/python manage.py check --deploy
+   venv/bin/python manage.py migrate
+   venv/bin/python manage.py collectstatic --noinput
+6) فایل deploy/kameon-kade.service را به /etc/systemd/system/kameon-kade.service کپی کنید.
+7) فایل deploy/nginx-kameon-kade.conf را به /etc/nginx/sites-available/kameon-kade کپی کنید و YOUR_DOMAIN را جایگزین دامنه کنید. سپس فعال کنید:
+   ln -s /etc/nginx/sites-available/kameon-kade /etc/nginx/sites-enabled/kameon-kade
+   nginx -t
+   systemctl daemon-reload
+   systemctl enable --now kameon-kade
+   systemctl reload nginx
+8) بعد از تنظیم DNS دامنه به IP سرور، SSL را با Certbot نصب کنید. سپس HTTPS و redirect را آزمایش کنید.
+
+مهم: قبل از اجرای عمومی، دامنه را در فایل محیطی تنظیم کنید. اگر دامنه هنوز مشخص نیست، فعلاً از IP برای آزمایش استفاده کنید و CSRF_TRUSTED_ORIGINS را برای دامنه نهایی کامل کنید.
+
+دیتابیس: پروژه از SQLite استفاده می‌کند. برای حجم کم مناسب است؛ از db.sqlite3 و پوشه img نسخه پشتیبان منظم بگیرید. این فایل ZIP شامل دیتابیس فعلی است.
+
+امنیت: رمز مدیر، SECRET_KEY و کلید زرین‌پال را در کد یا ZIP قرار ندهید. رمز مدیر فعلی از دیتابیس منتقل می‌شود؛ در صورت نیاز روی سرور با createsuperuser مدیر جدید بسازید یا رمز را تغییر دهید.

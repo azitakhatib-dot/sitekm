@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ورود الزامی | کامیون‌کده{% endblock %}
+
+{% block extra_css %}
+<style>
+.login-required-stage{min-height:calc(100vh - 150px);display:grid;place-items:center;padding:65px 20px;background:#0b1117;position:relative;overflow:hidden;color:#f5f4ef}
+.login-required-stage:before,.login-required-stage:after{content:"";position:absolute;border:1px solid #ffffff12;border-radius:50%;pointer-events:none}
+.login-required-stage:before{width:520px;height:520px;left:-180px;top:-170px;box-shadow:0 0 0 55px #ffffff04,0 0 0 110px #ffffff03}
+.login-required-stage:after{width:360px;height:360px;right:-150px;bottom:-170px;box-shadow:0 0 0 45px #ffffff04}
+.login-required-card{width:min(590px,100%);position:relative;z-index:1;text-align:center;padding:clamp(30px,6vw,58px);background:linear-gradient(145deg,#17232c,#101820);border:1px solid #ffffff16;border-top:3px solid var(--orange,#ef8733);box-shadow:0 28px 90px #0008}
+.login-required-icon{width:82px;height:82px;margin:0 auto 25px;display:grid;place-items:center;border:1px solid #ef87336b;border-radius:50%;background:#ef873314;color:var(--orange,#ef8733);font-size:34px}
+.login-required-kicker{font-size:9px;letter-spacing:3px;color:var(--orange,#ef8733);direction:ltr}
+.login-required-card h1{font-size:clamp(25px,5vw,38px);line-height:1.7;margin:12px 0 10px;color:#fff}
+.login-required-card h1 span{color:var(--orange,#ef8733)}
+.login-required-card p{font-size:13px;line-height:2.3;color:#aeb9bf;margin:0 auto;max-width:410px}
+.login-required-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.login-required-actions a{min-width:165px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 20px;text-decoration:none;font-size:11px;font-weight:900;transition:.25s}
+.login-required-primary{background:var(--orange,#ef8733);color:#111820}.login-required-primary:hover{background:#ffad65;transform:translateY(-3px)}
+.login-required-secondary{border:1px solid #ffffff35;color:#e8edef}.login-required-secondary:hover{border-color:var(--orange,#ef8733);color:var(--orange,#ef8733)}
+.login-required-foot{margin-top:30px!important;font-size:9px!important;color:#66747c!important;letter-spacing:1px}
+@media(max-width:480px){.login-required-actions{flex-direction:column}.login-required-actions a{width:100%}}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="login-required-stage">
+  <div class="login-required-card" data-reveal>
+    <div class="login-required-icon" aria-hidden="true">⌑</div>
+    <div class="login-required-kicker">KAMION KADEH / ACCOUNT ACCESS</div>
+    <h1>برای ورود به این صفحه<br><span>باید لاگین کنید</span></h1>
+    <p>این بخش فقط برای کاربران واردشده قابل دسترسی است. برای ادامه، وارد حساب کاربری خود شوید.</p>
+    <div class="login-required-actions">
+      <a class="login-required-primary" href="{% url 'login' %}">ورود به حساب کاربری <span>←</span></a>
+      <a class="login-required-secondary" href="{% url 'index' %}">بازگشت به صفحه اصلی</a>
+    </div>
+    <p class="login-required-foot">قدرت در جزئیات است · KAMION KADEH</p>
+  </div>
+</section>
+{% endblock %}
